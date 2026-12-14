@@ -6,5 +6,15 @@
   "workers_dev": true,
   "ai": {
     "binding": "AI"
-  }
+  },
+  "ratelimits": [
+    {
+      "name": "CHAT_RATE_LIMITER",
+      "namespace_id": "81420261214",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    }
+  ]
 }
