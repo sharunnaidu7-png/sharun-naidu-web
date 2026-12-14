@@ -75,6 +75,14 @@ export default {
       return json({ error: "The AI service is not configured yet." }, 503, origin);
     }
 
+    // Anonymous visitors have no account ID, so use the edge-provided client IP
+    // as a lightweight abuse-control key. Cloudflare's simple limiter is approximate.
+    if (env.CHAT_RATE_LIMITER) {
+      const clientIp = request.headers.get("CF-Connecting-IP") || "unknown";
+      const { success } = await env.CHAT_RATE_LIMITER.limit({ key: clientIp });
+      if (!success) return json({ error: "Please wait a minute before sending another message." }, 429, origin);
+    }
+
     const contentLength = Number(request.headers.get("Content-Length") || 0);
     if (contentLength > 12000) return json({ error: "Message is too large." }, 413, origin);
 
