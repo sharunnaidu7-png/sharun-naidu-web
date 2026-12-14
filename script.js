@@ -93,7 +93,7 @@ contactInput?.addEventListener('input', () => {
 
 // Portfolio AI chat widget
 (() => {
-  const CHATBOT_API_URL = 'https://YOUR-WORKER-URL.workers.dev'; // Replace after deploying the Cloudflare Worker.
+  const CHATBOT_API_URL = 'https://sharun-portfolio-chatbot.sharunnaidu7.workers.dev'; // Replace after deploying the Cloudflare Worker.
   const launcher = document.querySelector('#chat-launcher');
   const panel = document.querySelector('#chat-panel');
   const close = document.querySelector('#chat-close');
