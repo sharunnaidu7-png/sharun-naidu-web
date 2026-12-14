@@ -120,8 +120,27 @@ export default {
         temperature: 0.3
       });
 
-      const reply = typeof result?.response === "string" ? result.response.trim() : "";
-      if (!reply) return json({ error: "The assistant couldn't produce an answer. Please try again." }, 502, origin);
+      // Workers AI models can return either the legacy { response } shape
+      // or an OpenAI-compatible { choices: [{ message: { content } }] } shape.
+      const messageContent = result?.choices?.[0]?.message?.content;
+      const choiceText = typeof messageContent === "string"
+        ? messageContent
+        : Array.isArray(messageContent)
+          ? messageContent.map((part) => typeof part?.text === "string" ? part.text : "").join("")
+          : "";
+      const reply = (
+        typeof result?.response === "string" ? result.response : choiceText
+      ).trim();
+
+      if (!reply) {
+        console.error("Workers AI returned an unrecognised response shape:", {
+          keys: result && typeof result === "object" ? Object.keys(result) : [],
+          choiceKeys: result?.choices?.[0] && typeof result.choices[0] === "object"
+            ? Object.keys(result.choices[0])
+            : []
+        });
+        return json({ error: "The assistant couldn't produce an answer. Please try again." }, 502, origin);
+      }
       return json({ reply }, 200, origin);
     } catch (error) {
       console.error("Workers AI request failed:", error?.message || "Unknown error");
