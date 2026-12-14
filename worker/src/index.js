@@ -5,7 +5,7 @@ const ALLOWED_ORIGINS = new Set([SITE_ORIGIN, PREVIEW_ORIGIN, WORKER_ORIGIN]);
 const MODEL = "@cf/zai-org/glm-4.7-flash";
 const MAX_MESSAGES = 12;
 const MAX_MESSAGE_CHARS = 1200;
-const MAX_OUTPUT_TOKENS = 320;
+const MAX_OUTPUT_TOKENS = 512;
 
 const SYSTEM_PROMPT = `You are Sharun's Portfolio Assistant on his freelance web design and development website.
 
@@ -116,24 +116,47 @@ export default {
       return json({ error: "The latest message must be from the visitor." }, 400, origin);
     }
 
+    const latestText = messages[messages.length - 1].content
+      .toLowerCase()
+      .replace(/[.!?,]+/g, "")
+      .trim();
+    if (/^(hi|hello|hey|hiya|good morning|good afternoon|good evening)( there)?$/.test(latestText)) {
+      return json({
+        reply: "Hi! I'm Sharun's portfolio assistant. I can answer questions about his web design services, website process, portfolio projects, and how to start a project. What would you like to know?"
+      }, 200, origin);
+    }
+
     try {
       const result = await env.AI.run(MODEL, {
         messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
-        max_tokens: MAX_OUTPUT_TOKENS,
-        temperature: 0.3
+        max_completion_tokens: MAX_OUTPUT_TOKENS,
+        temperature: 0.3,
+        chat_template_kwargs: {
+          enable_thinking: false,
+          clear_thinking: true
+        }
       });
 
       // Workers AI models can return either the legacy { response } shape
       // or an OpenAI-compatible { choices: [{ message: { content } }] } shape.
-      const messageContent = result?.choices?.[0]?.message?.content;
+      const message = result?.choices?.[0]?.message;
+      const messageContent = message?.content;
       const choiceText = typeof messageContent === "string"
         ? messageContent
         : Array.isArray(messageContent)
-          ? messageContent.map((part) => typeof part?.text === "string" ? part.text : "").join("")
+          ? messageContent.map((part) => {
+              if (typeof part === "string") return part;
+              if (typeof part?.text === "string") return part.text;
+              return "";
+            }).join("")
           : "";
-      const reply = (
-        typeof result?.response === "string" ? result.response : choiceText
-      ).trim();
+      const candidates = [
+        result?.response,
+        choiceText,
+        result?.output_text,
+        result?.text
+      ];
+      const reply = candidates.find((value) => typeof value === "string" && value.trim())?.trim() || "";
 
       if (!reply) {
         console.error("Workers AI returned an unrecognised response shape:", {
