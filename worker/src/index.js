@@ -1,6 +1,7 @@
 const SITE_ORIGIN = "https://sharun-naidu-web.netlify.app";
 const PREVIEW_ORIGIN = "https://deploy-preview-1--sharun-naidu-web.netlify.app";
-const ALLOWED_ORIGINS = new Set([SITE_ORIGIN, PREVIEW_ORIGIN]);
+const WORKER_ORIGIN = "https://sharun-portfolio-chatbot.sharunnaidu7.workers.dev";
+const ALLOWED_ORIGINS = new Set([SITE_ORIGIN, PREVIEW_ORIGIN, WORKER_ORIGIN]);
 const MODEL = "@cf/zai-org/glm-4.7-flash";
 const MAX_MESSAGES = 12;
 const MAX_MESSAGE_CHARS = 1200;
