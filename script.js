@@ -135,7 +135,7 @@ contactInput?.addEventListener('input', () => {
     history.push({ role: 'user', content: message });
     const pending = addBubble('Thinking…', 'assistant', 'chat-pending');
     try {
-      const response = await fetch(`${CHATBOT_API_URL.replace(/\\/$/, '')}/api/chat`, {
+      const response = await fetch(`${CHATBOT_API_URL.replace(/\/$/, '')}/api/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ messages: history.slice(-12) })
