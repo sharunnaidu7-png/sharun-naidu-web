@@ -1,0 +1,4 @@
+.git/
+worker/
+.gitignore
+.assetsignore
