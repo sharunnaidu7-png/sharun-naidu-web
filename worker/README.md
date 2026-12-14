@@ -46,6 +46,6 @@ Only the production portfolio origin is allowed by CORS. This is a browser-origi
 - No visitor conversation database or analytics is added.
 - The frontend keeps chat messages in memory only; refreshing the page clears them.
 - Messages are sent to Cloudflare Workers AI to generate replies.
-- The API validates message roles, lengths, request size and conversation length.
+- The API validates message roles, lengths, request size and conversation length. It also applies an approximate per-IP limit of 10 requests per 60 seconds using Cloudflare's Rate Limiting binding; this is a basic abuse control, not a strict global quota.
 - The assistant is instructed not to invent prices, client work or results.
 - The BrightSmile Dental item is explicitly identified as a fictional portfolio concept.
