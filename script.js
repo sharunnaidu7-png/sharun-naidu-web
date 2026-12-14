@@ -89,3 +89,88 @@ contactInput?.addEventListener('input', () => {
     }
   }
 });
+
+
+// Portfolio AI chat widget
+(() => {
+  const CHATBOT_API_URL = 'https://YOUR-WORKER-URL.workers.dev'; // Replace after deploying the Cloudflare Worker.
+  const launcher = document.querySelector('#chat-launcher');
+  const panel = document.querySelector('#chat-panel');
+  const close = document.querySelector('#chat-close');
+  const form = document.querySelector('#chat-form');
+  const input = document.querySelector('#chat-input');
+  const send = document.querySelector('#chat-send');
+  const messagesEl = document.querySelector('#chat-messages');
+  const suggestions = document.querySelector('#chat-suggestions');
+  if (!launcher || !panel || !form) return;
+
+  let history = [];
+  let busy = false;
+
+  function toggle(open) {
+    panel.hidden = !open;
+    launcher.setAttribute('aria-expanded', String(open));
+    if (open) input?.focus();
+  }
+  function addBubble(text, role, extraClass = '') {
+    const bubble = document.createElement('div');
+    bubble.className = `chat-bubble ${role === 'user' ? 'user-bubble' : 'assistant-bubble'} ${extraClass}`.trim();
+    bubble.textContent = text;
+    messagesEl.appendChild(bubble);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    return bubble;
+  }
+  async function sendMessage(value) {
+    const message = value.trim();
+    if (!message || busy) return;
+    if (CHATBOT_API_URL.includes('YOUR-WORKER-URL')) {
+      addBubble('The assistant is being set up. Please email Sharun at sharunnaidu7@gmail.com in the meantime.', 'assistant');
+      return;
+    }
+    busy = true;
+    send.disabled = true;
+    input.disabled = true;
+    suggestions.hidden = true;
+    addBubble(message, 'user');
+    history.push({ role: 'user', content: message });
+    const pending = addBubble('Thinking…', 'assistant', 'chat-pending');
+    try {
+      const response = await fetch(`${CHATBOT_API_URL.replace(/\\/$/, '')}/api/chat`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: history.slice(-12) })
+      });
+      const data = await response.json();
+      pending.remove();
+      if (!response.ok || typeof data.reply !== 'string') throw new Error(data.error || 'Please try again.');
+      history.push({ role: 'assistant', content: data.reply });
+      if (history.length > 12) history = history.slice(-12);
+      addBubble(data.reply, 'assistant');
+    } catch (error) {
+      history.pop();
+      pending.remove();
+      addBubble(error.message || 'The assistant is temporarily unavailable. Please email sharunnaidu7@gmail.com.', 'assistant');
+    } finally {
+      busy = false;
+      send.disabled = false;
+      input.disabled = false;
+      input.focus();
+    }
+  }
+
+  launcher.addEventListener('click', () => toggle(panel.hidden));
+  close?.addEventListener('click', () => toggle(false));
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const value = input.value;
+    input.value = '';
+    sendMessage(value);
+  });
+  suggestions?.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-prompt]');
+    if (button) sendMessage(button.dataset.prompt);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !panel.hidden) toggle(false);
+  });
+})();
