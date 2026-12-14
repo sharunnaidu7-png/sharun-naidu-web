@@ -116,6 +116,16 @@ export default {
       return json({ error: "The latest message must be from the visitor." }, 400, origin);
     }
 
+    const latestText = messages[messages.length - 1].content
+      .toLowerCase()
+      .replace(/[.!?,]+/g, "")
+      .trim();
+    if (/^(hi|hello|hey|hiya|good morning|good afternoon|good evening)( there)?$/.test(latestText)) {
+      return json({
+        reply: "Hi! I'm Sharun's portfolio assistant. I can answer questions about his web design services, website process, portfolio projects, and how to start a project. What would you like to know?"
+      }, 200, origin);
+    }
+
     try {
       const result = await env.AI.run(MODEL, {
         messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
