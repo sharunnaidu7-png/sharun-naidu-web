@@ -1228,3 +1228,58 @@ h2 em {
 .chat-messages{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:17px;overflow-y:auto;background:#fbfaf6}.chat-bubble{max-width:88%;padding:11px 13px;border-radius:13px;font-size:12.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.assistant-bubble{align-self:flex-start;background:#eef0e8;color:var(--ink);border-bottom-left-radius:4px}.user-bubble{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:4px}.chat-pending{opacity:.65;font-style:italic}.chat-suggestions{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 12px;background:#fbfaf6}.chat-suggestions[hidden]{display:none}.chat-suggestions button{padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink-soft);font:600 11px var(--body);cursor:pointer}.chat-suggestions button:hover{border-color:#9aa88a;background:#f1f3e9}.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--white)}.chat-form input{min-width:0;flex:1;padding:11px 13px;border:1px solid var(--line);border-radius:999px;background:#fbfaf6;color:var(--ink);font:12px var(--body);outline:none}.chat-form input:focus{border-color:#82936a;box-shadow:0 0 0 3px #82936a22}.chat-form button{width:40px;height:40px;border:0;border-radius:50%;background:var(--ink);color:white;font-size:20px;cursor:pointer}.chat-form button:disabled{opacity:.5;cursor:wait}.chat-footnote{margin:0;padding:0 14px 12px;color:var(--muted);font-size:9.5px;line-height:1.4;background:var(--white)}
 @media(max-width:620px){.chat-widget{right:14px;bottom:14px}.chat-launcher{min-height:50px;padding:0 16px}.chat-panel{bottom:62px;width:min(380px,calc(100vw - 28px));height:min(600px,calc(100dvh - 96px))}}
 @media(prefers-reduced-motion:reduce){.chat-launcher{transition:none}}
+
+
+/* Day 6: AI automation portfolio expansion */
+.offer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.work-projects { width:min(1160px,100%); margin:0 auto; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; align-items:stretch; }
+.project-card { min-width:0; display:flex; flex-direction:column; overflow:hidden; border:1px solid #dedbd3; border-radius:18px; background:#fff; box-shadow:0 20px 50px #25221812; }
+.project-card-featured { grid-column:1 / -1; }
+.project-visual { position:relative; min-height:255px; display:flex; align-items:center; justify-content:center; overflow:hidden; padding:26px; }
+.project-visual-tag { position:absolute; top:16px; left:16px; z-index:2; padding:8px 11px; border-radius:99px; background:#fff; color:#25483f; font-size:9px; font-weight:800; letter-spacing:.09em; }
+.project-visual-open { position:absolute; right:16px; bottom:16px; width:40px; height:40px; display:grid; place-items:center; border-radius:50%; background:#173b34; color:#fff; font-size:19px; }
+.brightsmile-visual { display:block; padding:0; background:#e3f3f2; }
+.brightsmile-visual img { width:100%; height:100%; min-height:255px; display:block; object-fit:cover; transition:transform .5s ease; }
+.brightsmile-visual:hover img { transform:scale(1.035); }
+.project-card-copy { flex:1; display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; gap:22px; padding:clamp(23px,3vw,34px); }
+.project-card-copy h3 { margin:0 0 12px; color:#192521; font:700 clamp(25px,2.5vw,34px)/1.15 Manrope,sans-serif; letter-spacing:-.04em; }
+.project-card-copy p:not(.work-type) { max-width:560px; color:#5d625f; font-size:14px; line-height:1.75; }
+.project-link { width:max-content; max-width:100%; color:#183a33; font-size:13px; font-weight:700; text-decoration:none; border-bottom:1px solid #9daea5; padding-bottom:6px; }
+.project-link span { margin-left:7px; }
+.project-status-note { padding:11px 13px; border-left:3px solid #8da03c; background:#f2f4e9; font-size:12px !important; }
+.lumora-visual { background:linear-gradient(135deg,#d9e4d2 0%,#f1e9d9 52%,#d5dfcc 100%); }
+.lumora-window { width:min(420px,92%); min-height:178px; padding:16px 19px 13px; border:1px solid #ffffffaa; border-radius:10px; background:#fbfaf3; color:#273d31; box-shadow:0 22px 55px #30453320; }
+.lumora-window-head { display:flex; justify-content:space-between; padding-bottom:10px; border-bottom:1px solid #dfe5d9; font-size:9px; letter-spacing:.18em; }
+.lumora-window-head strong { font:800 14px Manrope,sans-serif; letter-spacing:.13em; }
+.lumora-window-head span { font-size:8px; }
+.lumora-window-body { display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:19px 5px 15px; }
+.lumora-kicker { font-size:8px; font-weight:800; letter-spacing:.16em; color:#728064; }
+.lumora-window-body strong { font:600 23px/1.12 Manrope,sans-serif; letter-spacing:-.045em; }
+.lumora-cta { padding:7px 10px; background:#314a39; color:white; font-size:7px; font-weight:800; letter-spacing:.12em; }
+.lumora-product-row { display:flex; justify-content:space-between; gap:8px; color:#6e7669; font-size:8px; }
+.automation-visual { min-height:280px; background:radial-gradient(circle at 20% 20%,#f3f4e8 0%,#e7ebdc 48%,#dce5dc 100%); }
+.automation-flow { width:100%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; align-items:center; padding:26px 8px 8px; }
+.automation-node { min-height:112px; display:flex; flex-direction:column; justify-content:center; gap:6px; padding:15px 12px; border:1px solid #d4dccf; border-radius:12px; background:#fffefa; box-shadow:0 12px 30px #26392d10; }
+.automation-node-icon { color:#859a43; font:800 10px Manrope,sans-serif; letter-spacing:.12em; }
+.automation-node strong { color:#24362c; font:700 13px Manrope,sans-serif; }
+.automation-node small { color:#647066; font-size:10px; }
+.project-card-featured .project-card-copy { flex-direction:row; align-items:center; gap:32px; }
+.project-card-featured .project-card-copy > div { flex:1; }
+.project-card-featured .project-link { flex-shrink:0; }
+@media (max-width:760px) {
+  .work-projects { grid-template-columns:1fr; }
+  .project-card-featured { grid-column:auto; }
+  .project-card-featured .project-card-copy { flex-direction:column; align-items:flex-start; }
+  .automation-flow { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .automation-visual { min-height:300px; }
+}
+@media (max-width:620px) {
+  .offer-grid { grid-template-columns:1fr; }
+  .project-visual { min-height:225px; padding:18px; }
+  .automation-flow { gap:8px; padding-top:34px; }
+  .automation-node { min-height:86px; padding:11px 10px; }
+  .automation-node strong { font-size:12px; }
+  .automation-node small { font-size:9px; }
+  .project-card-copy { padding:23px; }
+  .lumora-window-body strong { font-size:20px; }
+}
